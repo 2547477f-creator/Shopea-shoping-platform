@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- HERO BANNERS -->
+<div class="shopee-hero-section">
+    <div class="shopee-main-banner">
+        <span class="shopee-banner-tag">⚡ SHOPEA MEGA SALE 8.8</span>
+        <h1>มหกรรมลดใหญ่ ส่งฟรีขั้นต่ำ ฿0</h1>
+        <p>แจกโค้ดส่วนลดสูงสุด 50% ทุกวัน พร้อมรับเงินคืน 15% Coins!</p>
+        <div style="display: flex; gap: 10px;">
+            <a href="#" style="background: #fff; color: var(--shopee-orange); padding: 8px 20px; font-weight: 700; border-radius: 2px;">เก็บโค้ดเลย ></a>
+        </div>
+    </div>
+    <div class="shopee-sub-banners">
+        <div class="shopee-sub-banner sub-banner-1">
+            <div>
+                <strong style="font-size: 16px;">🚚 ส่งฟรีทั่วไทย</strong>
+                <p style="font-size: 12px; opacity: 0.9;">ไม่มีขั้นต่ำ ตลอด 24 ชม.</p>
+            </div>
+            <span style="font-size: 24px;">🎁</span>
+        </div>
+        <div class="shopee-sub-banner sub-banner-2">
+            <div>
+                <strong style="font-size: 16px;">💳 ShopeePay Cashback</strong>
+                <p style="font-size: 12px; opacity: 0.9;">รับ Coins คืน 20%</p>
+            </div>
+            <span style="font-size: 24px;">🪙</span>
+        </div>
+    </div>
+</div>
+
+<!-- SHOPEE SHORTCUTS BAR -->
+<div class="shopee-shortcuts-bar">
+    <div class="shortcut-item">
+        <div class="shortcut-icon">🏬</div>
+        <span class="shortcut-label">Shopee Mall</span>
+    </div>
+    <div class="shortcut-item">
+        <div class="shortcut-icon">⚡</div>
+        <span class="shortcut-label">Flash Sale</span>
+    </div>
+    <div class="shortcut-item">
+        <div class="shortcut-icon">🚚</div>
+        <span class="shortcut-label">ส่งฟรี *ทั่วไทย</span>
+    </div>
+    <div class="shortcut-item">
+        <div class="shortcut-icon">🎟️</div>
+        <span class="shortcut-label">โค้ดลดเพิ่ม</span>
+    </div>
+    <div class="shortcut-item">
+        <div class="shortcut-icon">🪙</div>
+        <span class="shortcut-label">Shopee Coins</span>
+    </div>
+    <div class="shortcut-item">
+        <div class="shortcut-icon">🎁</div>
+        <span class="shortcut-label">Shopee Choice</span>
+    </div>
+    <div class="shortcut-item">
+        <div class="shortcut-icon">🏷️</div>
+        <span class="shortcut-label">สินค้านำเข้า</span>
+    </div>
+    <div class="shortcut-item">
+        <div class="shortcut-icon">📱</div>
+        <span class="shortcut-label">เติมเงิน & ตั๋ว</span>
+    </div>
+    <div class="shortcut-item">
+        <div class="shortcut-icon">🌟</div>
+        <span class="shortcut-label">ร้านแนะนำ</span>
+    </div>
+    <div class="shortcut-item">
+        <div class="shortcut-icon">💳</div>
+        <span class="shortcut-label">ผ่อนชำระ 0%</span>
+    </div>
+</div>
+
+<!-- FLASH SALE SECTION -->
+<div class="shopee-flash-sale">
+    <div class="flash-sale-header">
+        <div class="flash-sale-title">
+            <div class="flash-logo">⚡ FLASH SALE</div>
+            <div class="timer-box">
+                <span class="timer-unit" id="flash-hours">02</span> :
+                <span class="timer-unit" id="flash-mins">45</span> :
+                <span class="timer-unit" id="flash-secs">18</span>
+            </div>
+        </div>
+        <a href="#" style="color: var(--shopee-orange); font-size: 14px; font-weight: 500;">ดูทั้งหมด ></a>
+    </div>
+    <div class="flash-sale-grid">
+        {% for product in products[:4] %}
+        <a href="{{ url_for('product.detail', product_id=product.id) }}" class="flash-card">
+            <span class="flash-discount-badge">-35%</span>
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="flash-img">
+            <div class="flash-price">฿{{ "%.0f"|format(product.price * 0.65) }}</div>
+            <div class="flash-progress-bar">
+                <div class="flash-progress-fill" style="width: 75%;"></div>
+                <span class="flash-progress-text">ขายแล้ว 18 ชิ้น</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- CATEGORIES SECTION -->
+<div class="shopee-categories-box">
+    <div class="shopee-section-title">หมวดหมู่สินค้า</div>
+    <div class="categories-grid">
+        <div class="category-card">
+            <div class="category-icon">💻</div>
+            <div class="category-name">คอมพิวเตอร์ & โน้ตบุ๊ก</div>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">🎧</div>
+            <div class="category-name">หูฟัง & อุปกรณ์เสียง</div>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">📱</div>
+            <div class="category-name">โทรศัพท์ & อุปกรณ์เสริม</div>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">⌨️</div>
+            <div class="category-name">คีย์บอร์ด & เมาส์</div>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">📷</div>
+            <div class="category-name">กล้อง & อุปกรณ์ถ่ายภาพ</div>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">🎮</div>
+            <div class="category-name">เกมมิ่ง & คอนโซล</div>
+        </div>
+    </div>
+</div>
+
+<!-- DAILY DISCOVER PRODUCT GRID -->
+<div class="shopee-daily-discover">
+    สินค้านำเสนอประจำวัน
+</div>
+
+<div class="product-grid">
+    {% for product in products %}
+    <a href="{{ url_for('product.detail', product_id=product.id) }}" class="product-card">
+        <div class="product-img-wrap">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-img">
+            <span class="badge-mall">Mall</span>
+            <span class="badge-free-shipping">ส่งฟรี</span>
+            <span class="badge-discount">-25%</span>
+        </div>
+        <div class="product-info">
+            <h3 class="product-title">{{ product.name }}</h3>
+            <div>
+                <div class="product-price-row">
+                    <span class="currency-symbol">฿</span>
+                    <span class="product-price">{{ "%.2f"|format(product.price) }}</span>
+                </div>
+                <div class="product-meta-row">
+                    <span class="product-rating">★ 4.9</span>
+                    <span>ขายแล้ว 1.2พัน ชิ้น</span>
+                </div>
+            </div>
+        </div>
+    </a>
+    {% else %}
+    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: #fff; border-radius: 3px;">
+        <p style="color: #757575;">ไม่พบสินค้าที่ค้นหา</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

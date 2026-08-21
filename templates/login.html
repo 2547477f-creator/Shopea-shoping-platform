@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 420px; margin: 40px auto; background: #fff; padding: 35px 30px; border-radius: 3px; box-shadow: var(--shopee-card-shadow);">
+    <div style="text-align: center; margin-bottom: 25px;">
+        <h2 style="color: var(--shopee-orange); font-size: 22px; font-weight: 600;">เข้าสู่ระบบ Shopea</h2>
+        <p style="font-size: 13px; color: #757575; margin-top: 5px;">ยินดีต้อนรับกลับสู่แพลตฟอร์มช้อปปิ้งอันดับ 1</p>
+    </div>
+    
+    <form method="POST" action="{{ url_for('auth.login') }}">
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-size: 13px; color: #555; margin-bottom: 6px;">ชื่อผู้ใช้ / อีเมล</label>
+            <input type="text" id="username" name="username" style="width: 100%; padding: 10px 12px; border: 1px solid var(--shopee-border); border-radius: 2px; outline: none; font-size: 14px;" placeholder="admin หรือ user1" required autofocus>
+        </div>
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 13px; color: #555; margin-bottom: 6px;">รหัสผ่าน</label>
+            <input type="password" id="password" name="password" style="width: 100%; padding: 10px 12px; border: 1px solid var(--shopee-border); border-radius: 2px; outline: none; font-size: 14px;" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-checkout" style="width: 100%; padding: 12px; font-size: 15px;">
+            เข้าสู่ระบบ
+        </button>
+    </form>
+    
+    <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; font-size: 13px; color: #757575;">
+        <p style="font-weight: 600; color: #333; margin-bottom: 5px;">บัญชีทดสอบระบบ:</p>
+        <p>🔴 Admin: <code style="background: #f0f0f0; padding: 2px 6px;">admin</code> / <code style="background: #f0f0f0; padding: 2px 6px;">admin123</code></p>
+        <p>🟢 User: <code style="background: #f0f0f0; padding: 2px 6px;">user1</code> / <code style="background: #f0f0f0; padding: 2px 6px;">user123</code></p>
+    </div>
+</div>
+{% endblock %}
