@@ -39,12 +39,10 @@
                     <span style="color: #929292; text-decoration: line-through; font-size: 12px; display: block;">฿{{ "%.2f"|format(item.product.price * 1.2) }}</span>
                     <span style="color: #222; font-weight: 500;">฿{{ "%.2f"|format(item.product.price) }}</span>
                 </td>
-                <td>
-                    <div class="quantity-control" style="transform: scale(0.9); transform-origin: left;">
-                        <button type="button" class="qty-btn">-</button>
-                        <input type="text" class="qty-input" value="{{ item.quantity }}" readonly>
-                        <button type="button" class="qty-btn">+</button>
-                    </div>
+                <td style="text-align: center;">
+                    <span style="display: inline-block; padding: 4px 12px; background: #fafafa; border: 1px solid var(--shopee-border); border-radius: 2px; font-weight: 500;">
+                        {{ item.quantity }}
+                    </span>
                 </td>
                 <td>
                     <span style="color: var(--shopee-orange); font-weight: 600; font-size: 16px;">
@@ -52,7 +50,9 @@
                     </span>
                 </td>
                 <td>
-                    <a href="#" style="color: #555; font-size: 13px;">ลบ</a>
+                    <form action="{{ url_for('cart.remove', product_id=item.product.id) }}" method="POST" style="margin: 0;">
+                        <button type="submit" style="background: none; border: none; color: #555; font-size: 13px; cursor: pointer; padding: 0;" onmouseover="this.style.color='#ee4d2d'" onmouseout="this.style.color='#555'">ลบ</button>
+                    </form>
                 </td>
             </tr>
             {% endfor %}
@@ -63,8 +63,7 @@
 <!-- STICKY CHECKOUT BAR -->
 <div class="cart-sticky-bar">
     <div style="display: flex; align-items: center; gap: 20px;">
-        <span style="color: #555;">🎟️ โค้ดส่วนลด Shopee</span>
-        <a href="#" style="color: #0055aa; font-size: 13px;">เลือกโค้ดส่วนลด ></a>
+        <span style="color: #555;">🎟️ โค้ดส่วนลด Shopee: <strong style="color: var(--shopee-orange);">ใช้โค้ดส่งฟรีอัตโนมัติ</strong></span>
     </div>
 
     <div style="display: flex; align-items: center; gap: 25px;">

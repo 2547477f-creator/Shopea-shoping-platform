@@ -47,4 +47,19 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // 3. Product Thumbnail Selector
+    const mainImg = document.querySelector('.detail-main-img');
+    const thumbImgs = document.querySelectorAll('.detail-thumbs .thumb-img');
+
+    if (mainImg && thumbImgs.length > 0) {
+        thumbImgs.forEach((thumb) => {
+            thumb.style.cursor = 'pointer';
+            thumb.addEventListener('click', () => {
+                mainImg.src = thumb.src;
+                thumbImgs.forEach(t => t.style.opacity = '0.6');
+                thumb.style.opacity = '1';
+            });
+        });
+    }
 });

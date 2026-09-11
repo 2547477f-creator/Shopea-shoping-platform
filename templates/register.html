@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 440px; margin: 40px auto; background: #fff; padding: 35px 30px; border-radius: 3px; box-shadow: var(--shopee-card-shadow);">
+    <div style="text-align: center; margin-bottom: 25px;">
+        <h2 style="color: var(--shopee-orange); font-size: 22px; font-weight: 600;">สมัครสมาชิก Shopea</h2>
+        <p style="font-size: 13px; color: #757575; margin-top: 5px;">เปิดบัญชีผู้ใช้เพื่อช้อปปิ้งและลงขายสินค้าได้ทันที</p>
+    </div>
+    
+    <form method="POST" action="{{ url_for('auth.register') }}">
+        <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 13px; color: #555; margin-bottom: 6px;">ชื่อผู้ใช้ (Username) *</label>
+            <input type="text" id="username" name="username" value="{{ username or '' }}" style="width: 100%; padding: 10px 12px; border: 1px solid var(--shopee-border); border-radius: 2px; outline: none; font-size: 14px;" placeholder="อย่างน้อย 3 ตัวอักษร" required autofocus>
+        </div>
+        <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 13px; color: #555; margin-bottom: 6px;">รหัสผ่าน (Password) *</label>
+            <input type="password" id="password" name="password" style="width: 100%; padding: 10px 12px; border: 1px solid var(--shopee-border); border-radius: 2px; outline: none; font-size: 14px;" placeholder="อย่างน้อย 4 ตัวอักษร" required>
+        </div>
+        <div style="margin-bottom: 22px;">
+            <label style="display: block; font-size: 13px; color: #555; margin-bottom: 6px;">ยืนยันรหัสผ่าน *</label>
+            <input type="password" id="confirm_password" name="confirm_password" style="width: 100%; padding: 10px 12px; border: 1px solid var(--shopee-border); border-radius: 2px; outline: none; font-size: 14px;" placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+        </div>
+
+        <button type="submit" class="btn-checkout" style="width: 100%; padding: 12px; font-size: 15px; cursor: pointer;">
+            ลงทะเบียน
+        </button>
+    </form>
+    
+    <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; font-size: 13px; color: #757575;">
+        <span>มีบัญชีผู้ใช้อยู่แล้ว? </span>
+        <a href="{{ url_for('auth.login') }}" style="color: var(--shopee-orange); font-weight: 600;">เข้าสู่ระบบ</a>
+    </div>
+</div>
+{% endblock %}

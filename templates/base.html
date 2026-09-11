@@ -13,24 +13,22 @@
     <div class="shopee-top-bar">
         <div class="shopee-top-bar-inner">
             <div class="shopee-top-links">
-                <a href="#">ช่องทางขายสินค้า</a>
+                <a href="{{ url_for('product.add_product') }}">ช่องทางขายสินค้า</a>
                 <span class="top-divider"></span>
-                <a href="#">ดาวน์โหลดแอปพลิเคชัน</a>
+                <span>ดาวน์โหลดแอปพลิเคชัน</span>
                 <span class="top-divider"></span>
-                <a href="#">ติดตามเราบน Facebook</a>
+                <span>ติดตามเราบน Shopea</span>
             </div>
             <div class="shopee-top-links">
-                <a href="#">🔔 การแจ้งเตือน</a>
-                <a href="#">❓ ช่วยเหลือ</a>
-                <a href="#">🌐 ไทย</a>
+                <span>🌐 ไทย</span>
                 <span class="top-divider"></span>
                 {% if user %}
-                    <span style="font-weight: 500;">👤 {{ user.username }}</span>
-                    {% if user.role == 'admin' %}
-                        <a href="{{ url_for('product.add_product') }}" style="color: #ffce3d;">➕ เพิ่มสินค้า</a>
-                    {% endif %}
+                    <span style="font-weight: 500;">👤 {{ user.username }}{% if user.is_admin() %} (Admin){% endif %}</span>
+                    <a href="{{ url_for('product.add_product') }}" style="color: #ffce3d;">➕ เพิ่มสินค้า</a>
                     <a href="{{ url_for('auth.logout') }}">ออกจากระบบ</a>
                 {% else %}
+                    <a href="{{ url_for('auth.register') }}" style="font-weight: 600;">สมัครสมาชิก</a>
+                    <span class="top-divider"></span>
                     <a href="{{ url_for('auth.login') }}" style="font-weight: 600;">เข้าสู่ระบบ</a>
                 {% endif %}
             </div>
@@ -61,14 +59,6 @@
                         🔍
                     </button>
                 </form>
-                <div class="shopee-quick-keywords">
-                    <a href="{{ url_for('product.index') }}?q=Mouse">เมาส์ไร้สาย</a>
-                    <a href="{{ url_for('product.index') }}?q=Keyboard">คีย์บอร์ด RGB</a>
-                    <a href="{{ url_for('product.index') }}?q=Headphones">หูฟัง Bluetooth</a>
-                    <a href="{{ url_for('product.index') }}?q=Stand">ขาตั้งโน้ตบุ๊ก</a>
-                    <a href="{{ url_for('product.index') }}">สินค้าขายดี</a>
-                    <a href="{{ url_for('product.index') }}">ส่งฟรีทั่วไทย</a>
-                </div>
             </div>
 
             <!-- Cart Icon -->
@@ -105,19 +95,19 @@
             <div class="footer-col">
                 <h4>ศูนย์ช่วยเหลือ</h4>
                 <ul>
-                    <li><a href="#">สั่งซื้อสินค้าอย่างไร</a></li>
-                    <li><a href="#">การจัดส่งสินค้า</a></li>
-                    <li><a href="#">การคืนสินค้าและคืนเงิน</a></li>
-                    <li><a href="#">ติดต่อ Shopea</a></li>
+                    <li>สั่งซื้อสินค้าอย่างไร</li>
+                    <li>การจัดส่งสินค้า</li>
+                    <li>การคืนสินค้าและคืนเงิน</li>
+                    <li>ติดต่อ Shopea</li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>เกี่ยวกับ SHOPEA</h4>
                 <ul>
-                    <li><a href="#">เกี่ยวกับเรา</a></li>
-                    <li><a href="#">นโยบาย Shopea</a></li>
-                    <li><a href="#">ความเป็นส่วนตัว</a></li>
-                    <li><a href="#">ร่วมงานกับเรา</a></li>
+                    <li>เกี่ยวกับเรา</li>
+                    <li>นโยบาย Shopea</li>
+                    <li>ความเป็นส่วนตัว</li>
+                    <li>ร่วมงานกับเรา</li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -141,9 +131,9 @@
             <div class="footer-col">
                 <h4>ติดตามเรา & ดาวน์โหลด</h4>
                 <ul>
-                    <li><a href="#">Facebook</a></li>
-                    <li><a href="#">Instagram</a></li>
-                    <li><a href="#">Line Official</a></li>
+                    <li>Facebook: Shopea Official</li>
+                    <li>Instagram: @ShopeaTH</li>
+                    <li>Line Official: @ShopeaTH</li>
                     <li style="margin-top: 10px; font-weight: bold; color: var(--shopee-orange);">📲 โหลดแอป Shopea เลย</li>
                 </ul>
             </div>
