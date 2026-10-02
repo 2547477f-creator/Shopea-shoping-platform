@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopea - ช้อปปิ้งออนไลน์ ราคาสุดคุ้ม</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
     <!-- SHOPEE TOP BAR -->
@@ -23,13 +27,13 @@
                 <span>🌐 ไทย</span>
                 <span class="top-divider"></span>
                 {% if user %}
-                    <span style="font-weight: 500;">👤 {{ user.username }}{% if user.is_admin() %} (Admin){% endif %}</span>
-                    <a href="{{ url_for('product.add_product') }}" style="color: #ffce3d;">➕ เพิ่มสินค้า</a>
-                    <a href="{{ url_for('auth.logout') }}">ออกจากระบบ</a>
+                <span style="font-weight: 500;">👤 {{ user.username }}{% if user.is_admin() %} (Admin){% endif %}</span>
+                <a href="{{ url_for('product.add_product') }}" style="color: #ffce3d;">➕ เพิ่มสินค้า</a>
+                <a href="{{ url_for('auth.logout') }}">ออกจากระบบ</a>
                 {% else %}
-                    <a href="{{ url_for('auth.register') }}" style="font-weight: 600;">สมัครสมาชิก</a>
-                    <span class="top-divider"></span>
-                    <a href="{{ url_for('auth.login') }}" style="font-weight: 600;">เข้าสู่ระบบ</a>
+                <a href="{{ url_for('auth.register') }}" style="font-weight: 600;">สมัครสมาชิก</a>
+                <span class="top-divider"></span>
+                <a href="{{ url_for('auth.login') }}" style="font-weight: 600;">เข้าสู่ระบบ</a>
                 {% endif %}
             </div>
         </div>
@@ -41,7 +45,8 @@
             <!-- Brand Logo -->
             <a href="{{ url_for('product.index') }}" class="shopee-brand">
                 <svg class="shopee-logo-svg" viewBox="0 0 50 50">
-                    <path d="M12 18V12C12 5.373 17.373 0 24 0C30.627 0 36 5.373 36 12V18H44C46.209 18 48 19.791 48 22V44C48 46.209 46.209 48 44 48H4C1.791 48 0 46.209 0 44V22C0 19.791 1.791 18 4 18H12ZM18 18H30V12C30 8.686 27.314 6 24 6C20.686 6 18 8.686 18 12V18Z"/>
+                    <path
+                        d="M12 18V12C12 5.373 17.373 0 24 0C30.627 0 36 5.373 36 12V18H44C46.209 18 48 19.791 48 22V44C48 46.209 46.209 48 44 48H4C1.791 48 0 46.209 0 44V22C0 19.791 1.791 18 4 18H12ZM18 18H30V12C30 8.686 27.314 6 24 6C20.686 6 18 8.686 18 12V18Z" />
                 </svg>
                 <div style="display: flex; flex-direction: column;">
                     <div style="display: flex; align-items: center; gap: 6px;">
@@ -54,7 +59,8 @@
             <!-- Search Wrap -->
             <div class="shopee-search-wrap">
                 <form class="shopee-search-bar" action="{{ url_for('product.index') }}" method="GET">
-                    <input type="text" name="q" class="shopee-search-input" placeholder="ค้นหาสินค้า แบรนด์ และร้านค้า" value="{{ request.args.get('q', '') }}">
+                    <input type="text" name="q" class="shopee-search-input" placeholder="ค้นหาสินค้า แบรนด์ และร้านค้า"
+                        value="{{ request.args.get('q', '') }}">
                     <button type="submit" class="shopee-search-btn">
                         🔍
                     </button>
@@ -64,12 +70,13 @@
             <!-- Cart Icon -->
             <a href="{{ url_for('cart.view') }}" class="shopee-cart-icon-wrap" title="ตะกร้าสินค้า">
                 <svg viewBox="0 0 24 24">
-                    <path d="M10 19.5c0 .829-.672 1.5-1.5 1.5s-1.5-.671-1.5-1.5c0-.828.672-1.5 1.5-1.5s1.5.672 1.5 1.5zm9 0c0 .829-.672 1.5-1.5 1.5s-1.5-.671-1.5-1.5c0-.828.672-1.5 1.5-1.5s1.5.672 1.5 1.5zm-16-16.5h-3v2h3l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1 1.05 2 2.25 2h13.75v-2h-13.43c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1h-14.79l-.94-2zm3.2 5h12.55l-2.76 5h-7.03l-2.76-5z"/>
+                    <path
+                        d="M10 19.5c0 .829-.672 1.5-1.5 1.5s-1.5-.671-1.5-1.5c0-.828.672-1.5 1.5-1.5s1.5.672 1.5 1.5zm9 0c0 .829-.672 1.5-1.5 1.5s-1.5-.671-1.5-1.5c0-.828.672-1.5 1.5-1.5s1.5.672 1.5 1.5zm-16-16.5h-3v2h3l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1 1.05 2 2.25 2h13.75v-2h-13.43c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1h-14.79l-.94-2zm3.2 5h12.55l-2.76 5h-7.03l-2.76-5z" />
                 </svg>
                 {% if user and user.carts and user.carts[0].items %}
-                    <span class="shopee-cart-badge">{{ user.carts[0].items|length }}</span>
+                <span class="shopee-cart-badge">{{ user.carts[0].items|length }}</span>
                 {% else %}
-                    <span class="shopee-cart-badge">0</span>
+                <span class="shopee-cart-badge">0</span>
                 {% endif %}
             </a>
         </div>
@@ -79,11 +86,11 @@
     <div class="shopee-main-container">
         <!-- Flash Alerts -->
         {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }}">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
         {% endwith %}
 
         {% block content %}{% endblock %}
@@ -115,14 +122,14 @@
                 <ul>
                     <li>💳 Visa / Mastercard</li>
                     <li>📱 PromptPay / QR Code</li>
-                    <li>💰 ShopeePay</li>
+                    <li>💰 ShopeaPay</li>
                     <li>🚚 เก็บเงินปลายทาง (COD)</li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>การจัดส่งสินค้า</h4>
                 <ul>
-                    <li>🚚 Shopee Xpress</li>
+                    <li>🚚 Shopea Xpress</li>
                     <li>📦 Kerry Express</li>
                     <li>📮 Thailand Post</li>
                     <li>⚡ J&T Express</li>
@@ -134,7 +141,8 @@
                     <li>Facebook: Shopea Official</li>
                     <li>Instagram: @ShopeaTH</li>
                     <li>Line Official: @ShopeaTH</li>
-                    <li style="margin-top: 10px; font-weight: bold; color: var(--shopee-orange);">📲 โหลดแอป Shopea เลย</li>
+                    <li style="margin-top: 10px; font-weight: bold; color: var(--shopee-orange);">📲 โหลดแอป Shopea เลย
+                    </li>
                 </ul>
             </div>
         </div>
@@ -145,4 +153,5 @@
 
     <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
+
 </html>
